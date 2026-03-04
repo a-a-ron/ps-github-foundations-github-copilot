@@ -32,9 +32,9 @@ function calculate(operand1, operand2, operation) {
         case '/':
             uri += "?operation=divide";
             break;
-        case '%':
-            uri += "?operation=modulo";
-            break;
+        // case '%':
+        //     uri += "?operation=modulo";
+        //     break;
         case '^':
             uri += "?operation=power";
             break;
