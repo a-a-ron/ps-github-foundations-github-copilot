@@ -167,6 +167,11 @@ BODY {
     grid-column: span 2;
 }
 
+/* utility class for buttons that should stretch across all four columns */
+.span-4 {
+    grid-column: span 4;
+}
+
 .calculator-buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

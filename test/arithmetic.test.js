@@ -93,8 +93,35 @@ describe('Arithmetic', function () {
         });
     });
 
-// TODO: Challenge #1
- 
+
+    // Exponentiation function was added (operation=power)
+    describe('Exponentiation', function () {
+        it('raises a positive integer to a positive integer', function (done) {
+            request.get('/arithmetic?operation=power&operand1=2&operand2=3')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 8 });
+                    done();
+                });
+        });
+        it('power of zero exponent returns 1', function (done) {
+            request.get('/arithmetic?operation=power&operand1=5&operand2=0')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 1 });
+                    done();
+                });
+        });
+        it('power with negative exponent produces fractional result', function (done) {
+            request.get('/arithmetic?operation=power&operand1=2&operand2=-2')
+                .expect(200)
+                .end(function (err, res) {
+                    expect(res.body).to.eql({ result: 0.25 });
+                    done();
+                });
+        });
+    });
+
 
     describe('Multiplication', function () {
         it('multiplies two positive integers', function (done) {
